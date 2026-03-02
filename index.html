@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Musoni Tera Kollet Lite Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Mobile-focused view */
+        @media (min-width: 600px) {
+            .auth-card {
+                max-width: 450px;
+            }
+        }
+
+        .security-badge {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo-area">
+                <div class="logo-icon">NLS</div>
+                <div class="logo-sub">Musoni Tera Kollet Lite Mobile</div>
+            </div>
+
+            <form id="loginForm" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+                <div class="input-group">
+                    <label for="username">Musoni Employee ID</label>
+                    <input type="text" id="username" placeholder="Enter your ID" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="security-badge">
+                    <span>🔒 Secured by TERA Encryption</span>
+                </div>
+
+                <a href="#" class="forgot-password" style="margin-top: 10px;">Forgot Password?</a>
+
+                <button type="submit" class="btn-login">Secure Login</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html" style="color: white; font-weight: 700;">Sign Up</a></p>
+                <div style="margin-top: 20px;">
+                    <a href="#">Technical Support</a>
+                    <span style="color: rgba(255,255,255,0.3); margin: 0 10px;">|</span>
+                    <a href="#">v1.0.2</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

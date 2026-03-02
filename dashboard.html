@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workload Queue | Musoni Tera Kollet Lite Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="user-profile">
+            <div class="user-info">
+                <p>Welcome back,</p>
+                <h2 style="font-size: 18px; font-weight: 700; color: var(--primary-blue);">Musoni Tera Kollet Mobile
+                </h2>
+            </div>
+            <div class="header-actions">
+                <div class="notification-container" onclick="toggleNotifications(event)">
+                    <span class="notification-bell">🔔</span>
+                    <span class="notification-badge">3</span>
+
+                    <div class="notification-dropdown" id="notifDropdown">
+                        <div class="dropdown-header">Real-Time Activity Alerts</div>
+                        <div class="notification-item">
+                            <span class="item-title">💰 Payment Received</span>
+                            <span class="item-desc">KSh 15,000 from Sarah B. Johnson</span>
+                            <span class="item-time">2 mins ago</span>
+                        </div>
+                        <div class="notification-item">
+                            <span class="item-title">🚩 Dispute Filed</span>
+                            <span class="item-desc">Michael C. Davis filed a new dispute</span>
+                            <span class="item-time">15 mins ago</span>
+                        </div>
+                        <div class="notification-item">
+                            <span class="item-title">⚠️ PTP Broken</span>
+                            <span class="item-desc">Jane Doe Wanjiku missed payment date</span>
+                            <span class="item-time">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="avatar">MT</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="kpi-grid">
+        <div class="kpi-card" onclick="filterByKPI('Recovery', this)">
+            <span class="kpi-val">84%</span>
+            <span class="kpi-label">Recovery</span>
+            <span class="kpi-desc">Efficiency & Repayment Score</span>
+        </div>
+        <div class="kpi-card" onclick="filterByKPI('Active', this)">
+            <span class="kpi-val">12</span>
+            <span class="kpi-label">Active</span>
+            <span class="kpi-desc">Total Live Workload</span>
+        </div>
+        <div class="kpi-card" onclick="filterByKPI('Breaks', this)">
+            <span class="kpi-val">2</span>
+            <span class="kpi-label">Breaks</span>
+            <span class="kpi-desc">Missed PTP Risk Cases</span>
+        </div>
+    </section>
+
+    <div id="queueView" class="view-section">
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="accountSearch" class="search-input" placeholder="Search Name or ID No..."
+                oninput="searchAccounts()">
+        </div>
+
+        <div style="display: flex; gap: 10px; padding: 15px 20px; overflow-x: auto; scrollbar-width: none;">
+            <div class="chip active" onclick="filterList('High Urgency', this)">High Urgency</div>
+            <div class="chip" onclick="filterList('Priority', this)">Priority</div>
+            <div class="chip" onclick="filterList('Not Contacted', this)">Not Contacted</div>
+            <div class="chip" onclick="filterList('Disputed', this)">Disputed</div>
+        </div>
+
+        <main class="queue-section" id="queueList">
+            <!-- Dynamic Accounts will be injected here -->
+        </main>
+    </div>
+
+    <!-- Additional Views -->
+    <div id="accountsView" class="view-section hidden" style="padding: 20px;">
+        <div class="section-title">Master Accounts List</div>
+        <div class="account-card">
+            <p>Scanning TERA database...</p>
+        </div>
+    </div>
+
+    <div id="activityView" class="view-section hidden" style="padding: 20px;">
+        <div class="section-title">Interaction History</div>
+        <div class="timeline">
+            <div class="timeline-event">
+                <span class="activity-time">Yesterday</span>
+                <p class="activity-text"><b>Outbound Call</b> to <b>Robert M.</b> - Left Voicemail.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileView" class="view-section hidden" style="padding: 20px;">
+        <div class="section-title">Collector Performance</div>
+        <div class="kpi-card" style="margin-bottom: 20px;">
+            <p style="font-size: 12px; color: var(--text-muted);">TOTAL RECOVERED THIS MONTH</p>
+            <h2 style="color: var(--primary-blue);">KSh 4,529,000.00</h2>
+        </div>
+        <div class="chip" onclick="window.location.href='index.html'" style="background: #fee; color: var(--danger);">
+            Logout</div>
+    </div>
+
+    <script>
+        function toggleNotifications(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('notifDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', () => {
+            const dropdown = document.getElementById('notifDropdown');
+            if (dropdown) dropdown.classList.remove('active');
+        });
+
+        // Auto-pop notifications on login
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const dropdown = document.getElementById('notifDropdown');
+                const badge = document.querySelector('.notification-badge');
+                dropdown.classList.add('active');
+
+                // Add a temporary pulse to the bell
+                const bell = document.querySelector('.notification-bell');
+                bell.style.transform = 'scale(1.3)';
+                setTimeout(() => bell.style.transform = 'scale(1)', 300);
+            }, 1200); // 1.2s delay for a "welcome and then update" feel
+        });
+
+        const accountsData = [
+            { name: "John A. Smith", id: "29920311", balance: "KSh 125,000.00", balanceVal: 125000, status: "Promise to Pay", urgency: "+20 Urgency: Dispute", urgentFlag: true, disputeFlag: true, contacted: true, breakFlag: false },
+            { name: "Sarah B. Johnson", id: "18821034", balance: "KSh 350,000.00", balanceVal: 350000, status: "Urgent", urgency: "+15 Not Contacted", urgentFlag: true, disputeFlag: false, contacted: false, breakFlag: false },
+            { name: "Michael C. Davis", id: "27721110", balance: "KSh 75,000.00", balanceVal: 75000, status: "Pending", urgency: "+8 Low-Yield", urgentFlag: false, disputeFlag: false, contacted: false, breakFlag: false },
+            { name: "Jane Doe Wanjiku", id: "30129482", balance: "KSh 520,000.00", balanceVal: 520000, status: "Break", urgency: "+30 PTP Broken", urgentFlag: true, disputeFlag: false, contacted: true, breakFlag: true },
+            { name: "Patrick Kamau", id: "22334455", balance: "KSh 15,000.00", balanceVal: 15000, status: "Active", urgency: "+5 Standard", urgentFlag: false, disputeFlag: false, contacted: true, breakFlag: false },
+            { name: "Alice Mwangi", id: "11223344", balance: "KSh 89,000.00", balanceVal: 89000, status: "Disputed", urgency: "+12 Portal Event", urgentFlag: true, disputeFlag: true, contacted: true, breakFlag: false },
+            { name: "David Ochieng", id: "25544332", balance: "KSh 210,500.00", balanceVal: 210500, status: "Urgent", urgency: "+18 90+ Days", urgentFlag: true, disputeFlag: false, contacted: false, breakFlag: false },
+            { name: "Grace Gathoni", id: "33445566", balance: "KSh 45,000.00", balanceVal: 45000, status: "Pending", urgency: "+10 Reminder Sent", urgentFlag: false, disputeFlag: false, contacted: true, breakFlag: false },
+            { name: "Samuel Otieno", id: "12345678", balance: "KSh 67,000.00", balanceVal: 67000, status: "Break", urgency: "+25 PTP Broken", urgentFlag: true, disputeFlag: false, contacted: true, breakFlag: true },
+            { name: "Mary Njeri", id: "87654321", balance: "KSh 12,500.00", balanceVal: 12500, status: "Active", urgency: "+2 Low-Priority", urgentFlag: false, disputeFlag: false, contacted: true, breakFlag: false },
+            { name: "Hassan Omar", id: "44556677", balance: "KSh 310,000.00", balanceVal: 310000, status: "Pending", urgency: "+14 High Balance", urgentFlag: false, disputeFlag: false, contacted: false, breakFlag: false },
+            { name: "Faith Mutua", id: "99001122", balance: "KSh 95,000.00", balanceVal: 95000, status: "Promise to Pay", urgency: "+20 Recovery High", urgentFlag: true, disputeFlag: false, contacted: true, breakFlag: false }
+        ];
+
+        function renderQueue(data) {
+            const list = document.getElementById('queueList');
+            if (data.length === 0) {
+                list.innerHTML = '<div class="account-card" style="text-align:center;"><p>No matching accounts found.</p></div>';
+                return;
+            }
+            list.innerHTML = data.map(acc => `
+                <div class="account-card" onclick="window.location.href='case-details.html?id=${acc.id}'">
+                    <div class="card-header">
+                        <div>
+                            <span class="acc-name">${acc.name}</span>
+                            <span class="acc-id">ID No: ${acc.id} <span class="urgency-score ${acc.urgentFlag ? 'urgency-high' : ''}">${acc.urgency}</span></span>
+                        </div>
+                        <span class="status-badge ${acc.status === 'Urgent' ? 'status-urgent' : acc.status === 'Pending' ? 'status-pending' : 'status-promise'}">${acc.status}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="data-item"><span>Total Balance</span><p>${acc.balance}</p></div>
+                        <div class="data-item"><span>TERA Sync</span><p>Live</p></div>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 11px; color: var(--text-muted);">📱 555-0100</span>
+                        <button class="btn-action ${acc.urgentFlag ? 'call' : ''}">View Case</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderQueue(accountsData.filter(a => a.urgentFlag));
+
+        function filterList(filter, element) {
+            const chips = document.querySelectorAll('.chip, .kpi-card');
+            chips.forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+
+            let filtered = accountsData;
+            if (filter === 'Disputed') filtered = accountsData.filter(a => a.disputeFlag);
+            if (filter === 'High Urgency') filtered = accountsData.filter(a => a.urgentFlag);
+            if (filter === 'Not Contacted') filtered = accountsData.filter(a => !a.contacted);
+            if (filter === 'Priority') filtered = accountsData.filter(a => a.balanceVal >= 100000);
+
+            renderQueue(filtered);
+        }
+
+        function filterByKPI(kpi, element) {
+            const items = document.querySelectorAll('.chip, .kpi-card');
+            items.forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+
+            let filtered = accountsData;
+            if (kpi === 'Recovery') filtered = accountsData.filter(a => a.status === 'Promise to Pay');
+            if (kpi === 'Breaks') filtered = accountsData.filter(a => a.breakFlag);
+            if (kpi === 'Active') filtered = accountsData; // Show all active workload
+
+            renderQueue(filtered);
+        }
+
+        function searchAccounts() {
+            const term = document.getElementById('accountSearch').value.toLowerCase();
+            const filtered = accountsData.filter(a =>
+                a.name.toLowerCase().includes(term) || a.id.includes(term)
+            );
+            renderQueue(filtered);
+        }
+
+        function showView(viewId, element) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+
+            const sections = document.querySelectorAll('.view-section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(viewId + 'View').classList.remove('hidden');
+        }
+    </script>
+
+    <nav class="bottom-nav">
+        <a class="nav-item active" onclick="showView('queue', this)"><span
+                class="nav-icon">📋</span><span>Queue</span></a>
+        <a class="nav-item" onclick="showView('accounts', this)"><span
+                class="nav-icon">👥</span><span>Accounts</span></a>
+        <a class="nav-item" onclick="showView('activity', this)"><span
+                class="nav-icon">📊</span><span>Activity</span></a>
+        <a class="nav-item" onclick="showView('profile', this)"><span class="nav-icon">👤</span><span>Profile</span></a>
+    </nav>
+</body>
+
+</html>

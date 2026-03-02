@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Details | Musoni Tera Kollet Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="case-details-header">
+        <a href="dashboard.html" class="back-btn">← Back to Queue</a>
+        <h2 style="font-size: 24px; font-weight: 800;">John A. Smith</h2>
+        <p style="font-size: 14px; opacity: 0.8;">National ID: 29920311 | TERA Sync: Active</p>
+    </header>
+
+    <main class="detail-section">
+        <div class="detail-row">
+            <div>
+                <span>Total Balance</span>
+                <p>KSh 125,000.00</p>
+            </div>
+            <div>
+                <span>Status</span>
+                <p style="color: var(--success);">Promise to Pay</p>
+            </div>
+        </div>
+
+        <div class="detail-row">
+            <div>
+                <span>Next Follow-up</span>
+                <p>Today, 4:00 PM</p>
+            </div>
+            <div>
+                <span>Days Past Due</span>
+                <p>45 Days</p>
+            </div>
+        </div>
+
+        <div class="section-title" style="padding: 0; margin-bottom: 20px;">
+            <span>360° Portal Activity Feed</span>
+            <span class="urgency-score urgency-high">Live</span>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-event">
+                <span class="activity-time">10m ago</span>
+                <p class="activity-text"><b>Debtor</b> filed a <b>Dispute</b> (#123) regarding interest rates.</p>
+            </div>
+            <div class="timeline-event">
+                <span class="activity-time">2h ago</span>
+                <p class="activity-text"><b>Debtor</b> viewed account details via Mobile Portal.</p>
+            </div>
+            <div class="timeline-event">
+                <span class="activity-time">Yesterday</span>
+                <p class="activity-text"><b>Smart Diary</b>: Automated reminder SMS sent for Friday PTP.</p>
+            </div>
+        </div>
+
+        <div class="section-title" style="padding: 20px 0 10px;">Action Hub</div>
+        <div class="action-hub">
+            <button class="btn-login"
+                style="padding: 12px; font-size: 14px; background: var(--primary-blue); color: white;"
+                onclick="alert('Initiating Secure TERA Call to 555-0100...')">📞 Call Now</button>
+            <button class="btn-login"
+                style="padding: 12px; font-size: 14px; background: var(--accent-blue); color: white;"
+                onclick="alert('Opening SMS Template...')">✉️ Send SMS</button>
+            <button class="btn-login"
+                style="padding: 12px; font-size: 14px; background: #fff0f0; color: var(--danger); border: 1.5px solid var(--danger);"
+                onclick="window.location.href='dispute.html'">🚩 Raise Dispute</button>
+            <button class="btn-login"
+                style="padding: 12px; font-size: 14px; background: #f0f3f8; color: var(--text-main); border: 1px solid #ddd;"
+                onclick="let note = prompt('Enter Case Note:'); if(note) alert('Note saved to TERA: ' + note)">📝 Add
+                Note</button>
+            <button class="btn-login" style="padding: 12px; font-size: 14px; background: var(--danger); color: white;"
+                onclick="if(confirm('Escalate this case to Legal?')) alert('Case #KL-992031 Escalated.')">⚠️
+                Escalation</button>
+        </div>
+
+        <div class="section-title" style="padding: 30px 0 10px;">One-Click Approval</div>
+        <div id="approvalCard" class="kpi-card"
+            style="text-align: left; padding: 20px; border: 1px dashed var(--accent-blue);">
+            <p style="font-size: 13px; margin-bottom: 10px;">New <b>PTP Restructure</b> request pending approval.</p>
+            <button class="btn-login"
+                style="padding: 10px; font-size: 12px; width: auto; background: var(--success); color: white;"
+                onclick="this.disabled=true; this.innerText='Approved & Synced'; document.getElementById('approvalCard').style.opacity='0.5'; alert('PTP Approved and Synced to TERA Hub.')">Approve
+                & Sync to TERA</button>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item active">
+            <span class="nav-icon">📋</span>
+            <span>Queue</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">👥</span>
+            <span>Accounts</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Activity</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </nav>
+</body>
+
+</html>

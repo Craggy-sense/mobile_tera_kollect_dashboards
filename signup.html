@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Musoni Tera Kollet Lite Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo-area">
+                <div class="logo-icon">NLS</div>
+                <div class="logo-sub">Musoni Tera Kollet Lite Mobile</div>
+            </div>
+
+            <form id="signupForm"
+                onsubmit="event.preventDefault(); alert('Account Request Submitted! Please wait for supervisor approval.'); window.location.href='index.html';">
+                <div class="input-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="employeeid">Employee ID</label>
+                    <input type="text" id="employeeid" placeholder="Enter your ID" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="name@musoni.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Create Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-login">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="index.html" style="color: white; font-weight: 700;">Login</a></p>
+                <div style="margin-top: 20px;">
+                    <a href="#">Technical Support</a>
+                    <span style="color: rgba(255,255,255,0.3); margin: 0 10px;">|</span>
+                    <a href="#">v1.0.2</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

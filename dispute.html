@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raise Dispute | Musoni Tera Kollet Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .dispute-header {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 40px 20px 30px;
+        }
+
+        .dispute-header .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .dispute-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .dispute-header .debtor-pill {
+            display: inline-flex;
+            gap: 12px;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        .dispute-header .debtor-pill span {
+            opacity: 0.7;
+            font-size: 10px;
+            display: block;
+        }
+
+        .dispute-form-section {
+            background: white;
+            margin-top: -20px;
+            border-radius: 24px 24px 0 0;
+            padding: 30px 20px 130px;
+            min-height: 80vh;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1.5px solid #eef2f8;
+            background: #f8faff;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            outline: none;
+            transition: 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-blue);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.08);
+        }
+
+        .form-group textarea {
+            resize: none;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        .form-divider {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 24px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eef2f8;
+        }
+
+        .priority-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .priority-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #eef2f8;
+            background: #f8faff;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .priority-btn.active-routine {
+            border-color: var(--success);
+            background: #e8f5e9;
+            color: var(--success);
+        }
+
+        .priority-btn.active-urgent {
+            border-color: var(--warning);
+            background: #fff8e1;
+            color: #b8860b;
+        }
+
+        .priority-btn.active-legal {
+            border-color: var(--danger);
+            background: #ffebee;
+            color: var(--danger);
+        }
+
+        .character-count {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        .submit-bar {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            right: 20px;
+            z-index: 200;
+        }
+
+        .btn-submit-dispute {
+            width: 100%;
+            padding: 18px;
+            background: var(--bg-gradient);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 71, 171, 0.3);
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit-dispute:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 71, 171, 0.4);
+        }
+
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-overlay.show {
+            display: flex;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            margin: 20px;
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .success-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .success-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .dispute-ref {
+            background: #f0f7ff;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-card">
+            <div class="success-icon">✅</div>
+            <h3>Dispute Submitted!</h3>
+            <p>Your dispute has been logged and is pending supervisor review via TERA.</p>
+            <div class="dispute-ref" id="disputeRef">Ref: #DSP-000000</div>
+            <button class="btn-login" style="background: var(--primary-blue); color: white; padding: 14px;"
+                onclick="window.location.href='case-details.html'">← Back to Case</button>
+        </div>
+    </div>
+
+    <header class="dispute-header">
+        <a href="case-details.html" class="back-btn">← Back to Case</a>
+        <h2>🚩 Raise a Dispute</h2>
+        <p style="font-size: 13px; opacity: 0.8; margin-top: 4px;">Synced to TERA on submission</p>
+        <div class="debtor-pill">
+            <div>
+                <span>DEBTOR</span>
+                <strong>John A. Smith</strong>
+            </div>
+            <div>
+                <span>NATIONAL ID</span>
+                <strong>29920311</strong>
+            </div>
+            <div>
+                <span>BALANCE</span>
+                <strong>KSh 125,000</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="dispute-form-section">
+        <div class="form-divider">📋 Dispute Classification</div>
+
+        <div class="form-group">
+            <label>Dispute Type</label>
+            <select id="disputeType">
+                <option value="" disabled selected>-- Select Dispute Type --</option>
+                <option value="interest">Interest Rate Overcharge</option>
+                <option value="balance">Wrong Outstanding Balance</option>
+                <option value="fees">Unauthorized Fees / Charges</option>
+                <option value="restructure">Payment Restructure Request</option>
+                <option value="fraud">Fraudulent Account Activity</option>
+                <option value="ptp">Broken PTP — Not My Fault</option>
+                <option value="settlement">Full & Final Settlement Offer</option>
+                <option value="legal">Legal Notice Received</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Dispute Category</label>
+            <select id="disputeCategory">
+                <option value="" disabled selected>-- Select Category --</option>
+                <option value="billing">Billing & Charges</option>
+                <option value="legal">Legal & Compliance</option>
+                <option value="service">Customer Service Failure</option>
+                <option value="identity">Identity / Fraud</option>
+                <option value="payment">Payment Processing Error</option>
+            </select>
+        </div>
+
+        <div class="form-divider">💰 Financial Details</div>
+
+        <div class="form-group">
+            <label>Amount in Dispute (KSh)</label>
+            <input type="number" id="amountDisputed" placeholder="e.g., 15,000" min="0">
+        </div>
+
+        <div class="form-group">
+            <label>Date of Disputed Transaction</label>
+            <input type="date" id="transactionDate">
+        </div>
+
+        <div class="form-divider">📝 Dispute Details</div>
+
+        <div class="form-group">
+            <label>Description / Reason</label>
+            <textarea id="disputeDescription" maxlength="300"
+                placeholder="Describe the dispute in detail — what happened, what the debtor stated, and what outcome is expected..."
+                oninput="updateCharCount(this)"></textarea>
+            <p class="character-count"><span id="charCount">0</span>/300 characters</p>
+        </div>
+
+        <div class="form-group">
+            <label>Supporting Notes (Collector Observations)</label>
+            <textarea id="supportingNotes" maxlength="200"
+                placeholder="e.g., Debtor mentioned receiving a different statement amount from branch visit on 15/01/2025..."
+                oninput="updateCharCount2(this)"></textarea>
+            <p class="character-count"><span id="charCount2">0</span>/200 characters</p>
+        </div>
+
+        <div class="form-divider">⚡ Priority & Routing</div>
+
+        <div class="form-group">
+            <label>Dispute Priority</label>
+            <div class="priority-selector">
+                <div class="priority-btn" id="p-routine" onclick="setPriority('Routine')">🟢 Routine</div>
+                <div class="priority-btn" id="p-urgent" onclick="setPriority('Urgent')">🟡 Urgent</div>
+                <div class="priority-btn" id="p-legal" onclick="setPriority('Legal')">🔴 Legal</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Route for Approval To</label>
+            <select id="approvalRoute">
+                <option value="" disabled selected>-- Assign Supervisor --</option>
+                <option value="sup1">Supervisor: James Omondi</option>
+                <option value="sup2">Supervisor: Mary Wanjiku</option>
+                <option value="sup3">Collections Manager: Peter Njoroge</option>
+                <option value="legal">Legal Team</option>
+            </select>
+        </div>
+    </main>
+
+    <div class="submit-bar">
+        <button class="btn-submit-dispute" onclick="submitDispute()">
+            Submit & Sync to TERA →
+        </button>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Queue</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">👥</span>
+            <span>Accounts</span>
+        </a>
+        <a href="#" class="nav-item active">
+            <span class="nav-icon">🚩</span>
+            <span>Disputes</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        let selectedPriority = '';
+
+        function setPriority(level) {
+            const btns = document.querySelectorAll('.priority-btn');
+            btns.forEach(b => b.className = 'priority-btn');
+            selectedPriority = level;
+            if (level === 'Routine') document.getElementById('p-routine').className = 'priority-btn active-routine';
+            if (level === 'Urgent') document.getElementById('p-urgent').className = 'priority-btn active-urgent';
+            if (level === 'Legal') document.getElementById('p-legal').className = 'priority-btn active-legal';
+        }
+
+        function updateCharCount(el) {
+            document.getElementById('charCount').textContent = el.value.length;
+        }
+
+        function updateCharCount2(el) {
+            document.getElementById('charCount2').textContent = el.value.length;
+        }
+
+        function submitDispute() {
+            const type = document.getElementById('disputeType').value;
+            const category = document.getElementById('disputeCategory').value;
+            const amount = document.getElementById('amountDisputed').value;
+            const description = document.getElementById('disputeDescription').value;
+            const route = document.getElementById('approvalRoute').value;
+
+            if (!type || !category || !description || !selectedPriority || !route) {
+                alert('⚠️ Please fill in all required fields before submitting.');
+                return;
+            }
+
+            if (!amount || amount <= 0) {
+                alert('⚠️ Please enter a valid dispute amount in KSh.');
+                return;
+            }
+
+            // Generate reference number
+            const refNum = '#DSP-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('disputeRef').textContent = 'Ref: ' + refNum;
+
+            // Show success overlay
+            document.getElementById('successOverlay').classList.add('show');
+        }
+    </script>
+</body>
+
+</html>
