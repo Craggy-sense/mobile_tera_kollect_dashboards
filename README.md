@@ -1,4 +1,7 @@
-# Musoni Tera Kollet Lite Mobile 🇰🇪
+# Musoni Tera Kollet Lite Mobile 🇰🇪 (DEMO)
+
+> [!IMPORTANT]
+> **DEMO PROTOTYPE**: This is a functional UI/UX demo for the Musoni Tera Kollet Lite Mobile application. Data is mocked for demonstration purposes and is not connected to a live production database.
 
 A premium, mobile-first debt collection management application designed for the Kenyan market. This application bridges the gap between field collectors and the TERA banking system, providing real-time debtor insights, localized currency management, and streamlined dispute resolution.
 
